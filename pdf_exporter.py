@@ -1,8 +1,8 @@
-import os
+import io
+import base64
 import pypdf
 from deck_parser import get_sorted_list_with_names
-
-TEMPLATE_PATH = r"C:\Users\aless\Desktop\YGO_Constructed_Decklist_EN.pdf"
+from pdf_data import DECKLIST_PDF_B64
 
 def parse_date(date_str):
     """
@@ -55,11 +55,12 @@ def get_last_initial(full_name):
 def export_deck_to_pdf(deck, card_db, player_info, output_path):
     """
     Fill the tournament registration PDF form and write to output_path.
+    Loads the template from the embedded base64 data.
     """
-    if not os.path.exists(TEMPLATE_PATH):
-        raise FileNotFoundError(f"Template PDF not found at: {TEMPLATE_PATH}")
-
-    reader = pypdf.PdfReader(TEMPLATE_PATH)
+    # Load and decode embedded PDF template
+    pdf_bytes = base64.b64decode(DECKLIST_PDF_B64)
+    reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
+    
     writer = pypdf.PdfWriter()
     writer.append(reader)
 

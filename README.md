@@ -8,7 +8,7 @@ It streamlines the workflow of tournament players, allowing them to manage their
 
 ## Features
 
-- **Decklist PDF Compiler**: Automatically fills out the official Yu-Gi-Oh! TCG Constructed Decklist PDF (`YGO_Constructed_Decklist_EN.pdf` located on your Desktop) with your player details and alphabetized card counts.
+- **Embedded Decklist PDF Compiler**: Automatically fills out the official Yu-Gi-Oh! TCG Constructed Decklist PDF (which is embedded directly within the application's code, so no manual downloads are required) with your player details and alphabetized card counts.
 - **HD Proxy Generator**: Layouts card proxies in a 3x3 grid on A4 sheets (exact card dimensions: `59 x 86 mm`) with thin cutting guides.
 - **Asynchronous HD Downloader & Cache**: Fetches high-definition card art from YGOPRODeck CDN, saving it to EDOPro's `pics` directory. It uses a local cache (`hd_cache.json`) to speed up subsequent exports and falls back gracefully to standard local artwork on a per-card basis if offline or for custom cards.
 - **Real-Time Group-Based Calculator**: Provides instantaneous draw probabilities for Going 1st (5-card hands) and Going 2nd (6-card hands) using exact hypergeometric distribution. Supports defining card counts (1x, 2x, 3x) per card.
@@ -21,7 +21,6 @@ It streamlines the workflow of tournament players, allowing them to manage their
 ### Prerequisites
 - Python 3.8 or higher.
 - A local installation of EDOPro (ProjectIgnis).
-- The official PDF registration template placed on your Desktop: `C:\Users\<username>\Desktop\YGO_Constructed_Decklist_EN.pdf`.
 
 ### Installation Steps
 1. Clone this repository or download the source code:
