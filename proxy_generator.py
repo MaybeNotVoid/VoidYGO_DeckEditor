@@ -17,24 +17,32 @@ PAGE_WIDTH, PAGE_HEIGHT = A4
 X_MARGIN = (PAGE_WIDTH - (COLS * CARD_WIDTH)) / 2
 Y_MARGIN = (PAGE_HEIGHT - (ROWS * CARD_HEIGHT)) / 2
 
-# Cache stored in local user profile AppData
-HD_CACHE_PATH = r"C:\Users\aless\AppData\Roaming\VoidYGOEditor\hd_cache.json"
+def get_hd_cache_path():
+    """Get the path to the user's AppData/Roaming cache file dynamically."""
+    appdata = os.environ.get("APPDATA")
+    if not appdata:
+        appdata = os.path.join(os.path.expanduser("~"), "AppData", "Roaming")
+    
+    target_dir = os.path.join(appdata, "VoidYGOEditor")
+    os.makedirs(target_dir, exist_ok=True)
+    return os.path.join(target_dir, "hd_cache.json")
 
 def load_hd_cache():
     """Load HD cache list from AppData."""
-    if not os.path.exists(HD_CACHE_PATH):
+    path = get_hd_cache_path()
+    if not os.path.exists(path):
         return {}
     try:
-        with open(HD_CACHE_PATH, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
     except Exception:
         return {}
 
 def save_hd_cache(cache):
     """Save HD cache list to AppData."""
+    path = get_hd_cache_path()
     try:
-        os.makedirs(os.path.dirname(HD_CACHE_PATH), exist_ok=True)
-        with open(HD_CACHE_PATH, "w", encoding="utf-8") as f:
+        with open(path, "w", encoding="utf-8") as f:
             json.dump(cache, f, indent=4)
     except Exception as e:
         print(f"Error saving HD cache: {e}")

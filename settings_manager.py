@@ -1,8 +1,19 @@
 import os
 import json
 
-# Local settings storage path in AppData
-SETTINGS_PATH = r"C:\Users\aless\AppData\Roaming\VoidYGOEditor\settings.json"
+def get_appdata_dir():
+    """Get the path to the user's AppData/Roaming folder dynamically."""
+    appdata = os.environ.get("APPDATA")
+    if not appdata:
+        appdata = os.path.join(os.path.expanduser("~"), "AppData", "Roaming")
+    
+    target_dir = os.path.join(appdata, "VoidYGOEditor")
+    os.makedirs(target_dir, exist_ok=True)
+    return target_dir
+
+def get_settings_file_path():
+    """Return the absolute path to the settings file."""
+    return os.path.join(get_appdata_dir(), "settings.json")
 
 DEFAULT_SETTINGS = {
     "full_name": "",
@@ -10,11 +21,6 @@ DEFAULT_SETTINGS = {
     "event_name": "",
     "project_ignis_path": r"C:\ProjectIgnis"
 }
-
-def get_settings_file_path():
-    """Ensure directory exists and return file path."""
-    os.makedirs(os.path.dirname(SETTINGS_PATH), exist_ok=True)
-    return SETTINGS_PATH
 
 def load_settings():
     """Load settings from JSON, fallback to defaults on error."""
